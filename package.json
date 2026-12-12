@@ -1,0 +1,29 @@
+{
+  "name": "virallens-doc-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Privacy-first, version-aware, citation-grounded RAG document chat platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build:shared": "npm run build --workspace=@virallens/shared",
+    "predev": "npm run build:shared",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@virallens/api\" \"npm run dev --workspace=@virallens/web\"",
+    "build": "npm run build:shared && npm run build --workspace=@virallens/api && npm run build --workspace=@virallens/web",
+    "start": "concurrently -n api,web -c cyan,magenta \"npm run start --workspace=@virallens/api\" \"npm run start --workspace=@virallens/web\"",
+    "pretypecheck": "npm run build:shared",
+    "typecheck": "npm run typecheck --workspace=@virallens/shared && npm run typecheck --workspace=@virallens/api && npm run typecheck --workspace=@virallens/web",
+    "pretest": "npm run build:shared",
+    "test": "npm run test --workspace=@virallens/api",
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['packages/shared/dist','packages/shared/tsconfig.tsbuildinfo','apps/api/dist','apps/web/.next','apps/web/tsconfig.tsbuildinfo']) fs.rmSync(p,{recursive:true,force:true});\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}
